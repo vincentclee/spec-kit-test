@@ -1,0 +1,6 @@
+.DS_Store
+.project
+.pydevproject
+.settings
+.vscode
+__pycache__
