@@ -1,6 +1,6 @@
 # spec-kit-test
 
-```
+```bash
 [vincent.lee@on-net spec-kit-test]$ specify init --here --integration copilot --script sh
                                 ███████╗██████╗ ███████╗ ██████╗██╗███████╗██╗   ██╗
                                 ██╔════╝██╔══██╗██╔════╝██╔════╝██║██╔════╝╚██╗ ██╔╝
