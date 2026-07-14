@@ -1,84 +1,38 @@
 # spec-kit-test
 
 ```bash
-[vincent.lee@on-net spec-kit-test]$ specify init --here --integration copilot --script sh
-                                ███████╗██████╗ ███████╗ ██████╗██╗███████╗██╗   ██╗
-                                ██╔════╝██╔══██╗██╔════╝██╔════╝██║██╔════╝╚██╗ ██╔╝
-                                ███████╗██████╔╝█████╗  ██║     ██║█████╗   ╚████╔╝
-                                ╚════██║██╔═══╝ ██╔══╝  ██║     ██║██╔══╝    ╚██╔╝
-                                ███████║██║     ███████╗╚██████╗██║██║        ██║
-                                ╚══════╝╚═╝     ╚══════╝ ╚═════╝╚═╝╚═╝        ╚═╝
+[vincent.lee@on-net spec-kit-test]$ uv tool install specify-cli --force --from git+https://github.com/vincentclee/spec-kit.git@fix/init-options-trailing-newline
+Resolved 15 packages in 18ms
+   Updating https://github.com/vincentclee/spec-kit.git (fix/init-options-trailing-newline)
+⠼ Preparing packages... (0/1)
+    Updated https://github.com/vincentclee/spec-kit.git (dd40b7ccbdb0aa2287df42d6b7cde39ab8a295a7)
+      Built specify-cli @ git+https://github.com/vincentclee/spec-kit.git@dd40b7ccbdb0aa2287df42d6b7cde39ab8a295a7
+Prepared 1 package in 14.97s
+Uninstalled 1 package in 154ms
+Installed 1 package in 6ms
+ - specify-cli==0.12.14 (from git+https://github.com/github/spec-kit.git@690dc28356c5eb0399ef5ea6cf1879359879d6c6)
+ + specify-cli==0.12.15.dev0 (from git+https://github.com/vincentclee/spec-kit.git@dd40b7ccbdb0aa2287df42d6b7cde39ab8a295a7)
+Installed 1 executable: specify
+[vincent.lee@on-net spec-kit-test]$ specify integration upgrade
+⚠  10 shared infrastructure path(s) already exist and were not updated:
+    .specify/scripts/bash/common.sh
+    .specify/scripts/bash/setup-plan.sh
+    .specify/scripts/bash/setup-tasks.sh
+    .specify/scripts/bash/check-prerequisites.sh
+    .specify/scripts/bash/create-new-feature.sh
+    .specify/templates/constitution-template.md
+    .specify/templates/checklist-template.md
+    .specify/templates/tasks-template.md
+    .specify/templates/spec-template.md
+    .specify/templates/plan-template.md
+To refresh shared infrastructure, run specify init --here --force or specify integration upgrade --force.
+Upgrading integration: copilot
+Updated execute permissions on 5 script(s) recursively
 
-                                  GitHub Spec Kit - Spec-Driven Development Toolkit
-
-Warning: Current directory is not empty (5 items)
-Template files will be merged with existing content and may overwrite existing files. Do you want to continue? [y/N]: y
-╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│                                                                                                                   │
-│  Specify Project Setup                                                                                            │
-│                                                                                                                   │
-│  Project         spec-kit-test                                                                                    │
-│  Working Path    /Users/vincent.lee/git/spec-kit-test                                                             │
-│                                                                                                                   │
-╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-Selected coding agent integration: copilot
-Selected script type: sh
-Initialize Specify Project
-├── ● Check required tools (ok)
-├── ● Select coding agent integration (copilot)
-├── ● Select script type (sh)
-├── ● Install integration (GitHub Copilot)
-├── ● Install shared infrastructure (scripts (sh) + templates)
-├── ● Ensure scripts executable (5 updated)
-├── ● Constitution setup (copied from template)
-├── ● Install bundled workflow (speckit installed)
-└── ● Finalize (project ready)
-
-Project ready.
-
-╭────────────────────────────────────────────── Agent Folder Security ──────────────────────────────────────────────╮
-│                                                                                                                   │
-│  Some agents may store credentials, auth tokens, or other identifying and private artifacts in the agent folder   │
-│  within your project.                                                                                             │
-│  Consider adding .github/ (or parts of it) to .gitignore to prevent accidental credential leakage.                │
-│                                                                                                                   │
-╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-
-╭─────────────────────────────────────────────────── Next Steps ────────────────────────────────────────────────────╮
-│                                                                                                                   │
-│  1. You're already in the project directory!                                                                      │
-│  2. Start using slash commands with your coding agent:                                                            │
-│     2.1 /speckit.constitution - Establish project principles                                                      │
-│     2.2 /speckit.specify - Create baseline specification                                                          │
-│     2.3 /speckit.plan - Create implementation plan                                                                │
-│     2.4 /speckit.tasks - Generate actionable tasks                                                                │
-│     2.5 /speckit.implement - Execute implementation                                                               │
-│     2.6 /speckit.converge - Assess the codebase and append remaining work as tasks                                │
-│                                                                                                                   │
-╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-
-╭────────────────────────────────────────────── Enhancement Commands ───────────────────────────────────────────────╮
-│                                                                                                                   │
-│  Optional commands that you can use for your specs (improve quality & confidence)                                 │
-│                                                                                                                   │
-│  ○ /speckit.clarify (optional) - Ask structured questions to de-risk ambiguous areas before planning (run before  │
-│  /speckit.plan if used)                                                                                           │
-│  ○ /speckit.analyze (optional) - Cross-artifact consistency & alignment report (after /speckit.tasks, before      │
-│  /speckit.implement)                                                                                              │
-│  ○ /speckit.checklist (optional) - Generate quality checklists to validate requirements completeness, clarity,    │
-│  and consistency (after /speckit.plan)                                                                            │
-│                                                                                                                   │
-╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+✓ Integration 'GitHub Copilot' upgraded successfully
 [vincent.lee@on-net spec-kit-test]$ pre-commit run --all-files
 check that executables have shebangs.....................................Passed
 check yaml...............................................................Passed
-fix end of files.........................................................Failed
-- hook id: end-of-file-fixer
-- exit code: 1
-- files were modified by this hook
-
-Fixing .specify/workflows/workflow-registry.json
-Fixing .specify/init-options.json
-
+fix end of files.........................................................Passed
 trim trailing whitespace.................................................Passed
 ```
